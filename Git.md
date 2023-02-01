@@ -24,3 +24,15 @@ $ for branch in $(!!); do
   git branch -r --delete origin/$b
 done
 ```
+
+## Use a local cache for faster clones
+
+Espeically useful in CI: https://randyfay.com/content/reference-cache-repositories-speed-clones-git-clone-reference
+
+```
+# Create the reference
+$ git clone --mirror git@github.com:prashantv/repo ~/.gitcache/repo
+
+# Clone with the reference repo
+$ git clone --reference ~/.gitcache/repo git@github.com:prashantv/repo
+```
