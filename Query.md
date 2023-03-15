@@ -30,6 +30,31 @@ type=public
 type=
 ```
 
+## Flattened YAML with paths (Greppable YAML)
+
+Use [yq](https://mikefarah.gitbook.io/yq/) (version 4).
+```
+$ yq eval -o=p test.yaml
+repo.id = prashantv/foo
+repo.name = Foo
+type = public
+```
+
+## YAML to JSON
+
+Use [gojq](https://github.com/itchyny/gojq) to convert YAML to JSON (and run any jq filters):
+```
+$ cat test.yaml | gojq --yaml-input
+{
+  "repo": {
+    "id": "prashantv/foo",
+    "name": "Foo"
+  },
+  "type": "public"
+}
+```
+
+
 ## Load a CSV file into SQLite
 
 Using `.import`, we can import a CSV file, which uses the first row to determine column names.
