@@ -1,3 +1,35 @@
+
+## Flattened JSON with paths (Greppable JSON)
+
+Use [gron](https://github.com/tomnomnom/gron) to convert a JSON file into a flattened format,
+```
+$ cat test.json | jq -r .
+{
+  "repo": {
+    "id": "prashantv/foo",
+    "name": "Foo"
+  },
+  "type": "public"
+}
+
+$ gron test.json
+json = {};
+json.repo = {};
+json.repo.id = "prashantv/foo";
+json.repo.name = "Foo";
+json.type = "public";
+```
+
+A similar output can be achieved with jq:
+```
+$ jq <test.json -r --stream '(.[0] | join(",")) + "=" + (.[1])'
+repo,id=prashantv/foo
+repo,name=Foo
+repo,name=
+type=public
+type=
+```
+
 ## Load a CSV file into SQLite
 
 Using `.import`, we can import a CSV file, which uses the first row to determine column names.
