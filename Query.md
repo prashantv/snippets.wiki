@@ -18,3 +18,5 @@ $ sqlite3
 > .mode csv
 > .import --skip 1 alerts.csv alerts # skip the header row
 ```
+
+For one-line queries on CSVs, see [one-line CSV operations](https://til.simonwillison.net/sqlite/one-line-csv-operations)
