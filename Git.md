@@ -1,4 +1,4 @@
-## Search through history to find something added/removed
+## Search through historical patches
 
 ```
 # List the commit
