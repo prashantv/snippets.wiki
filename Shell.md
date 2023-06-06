@@ -34,14 +34,6 @@ $ cat <file> | awk '{ print length, $0 }' | sort -n
 
 ## Escape string for interpolation in JSON or YAML
 
-Use `jq` with `--arg` to pass a string that's not safe to directly interpolate (e.g., contains newlines or quotes)
-
 ```
-# multi-line string that we want a quoted string for JSON interpolation
-$ cat out
-foo
-bar
-
-$ echo {} | jq --arg message "$(cat out)" '{message: $message} | .message'
-"foo\nbar"
+jq -R -s '.' < datafile
 ```
