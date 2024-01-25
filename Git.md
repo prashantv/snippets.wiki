@@ -36,3 +36,11 @@ $ git clone --mirror git@github.com:prashantv/repo ~/.gitcache/repo
 # Clone with the reference repo
 $ git clone --reference ~/.gitcache/repo git@github.com:prashantv/repo
 ```
+
+## Ignore local changes to a specific file
+
+```
+$ git update-index --skip-worktree <file>
+```
+
+This file will no longer be part of `git diff`, or be reset across branch switches.
