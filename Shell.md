@@ -37,3 +37,12 @@ $ cat <file> | awk '{ print length, $0 }' | sort -n
 ```
 jq -R -s '.' < datafile
 ```
+
+
+## Run command multiple times concurrently
+
+Useful for running tests concurrently to reproduce flakes, as it allows more tests to be run and also adds load which can trigger flakiness.
+
+```
+$ for i in {1..20}; do echo $i; ./command-to-run & ; done; wait
+```
