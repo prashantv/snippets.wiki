@@ -44,3 +44,11 @@ $ git update-index --skip-worktree <file>
 ```
 
 This file will no longer be part of `git diff`, or be reset across branch switches.
+
+## Faster clone when there's large blobs in history
+
+Downloads blobs on-demand instead of all blobs at once. Retains full history.
+
+```
+$ git clone with --filter=blob:none
+```
