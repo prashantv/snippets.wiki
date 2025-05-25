@@ -52,3 +52,11 @@ Downloads blobs on-demand instead of all blobs at once. Retains full history.
 ```
 $ git clone with --filter=blob:none
 ```
+
+
+## Blame ignoring whitespace and track across moves
+
+```
+$ git blame -w -C -C -C
+```
+
